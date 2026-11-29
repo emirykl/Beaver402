@@ -157,18 +157,22 @@ The received emails are kept with the submission.
 The [Beaver402 X account](https://x.com/Beaver402) is linked from the landing
 page, together with a pilot partner application route.
 
-| Post | Date (Türkiye time) | Link |
-|---|---|---|
-| Project and audience, thread | 28 November 2026, 00:59 | [post](https://x.com/Beaver402/status/2126435283730096333) |
-| Payment risk example | 28 November 2026, 03:00, scheduled | to be recorded |
-| Mainnet pilot evidence | 28 November 2026, 05:00, scheduled | to be recorded |
-| Owner passkey controls | 28 November 2026, 07:00, scheduled | to be recorded |
-| Merchant integration guide | 28 November 2026, 09:00, scheduled | to be recorded |
-| Third month results and pilot invitation | 28 November 2026, 03:49 | [post](https://x.com/Beaver402/status/2126478474005352491) |
+Views and engagement as shown on X on 29 November 2026, one to two days
+after posting.
+
+| Post | Date (Türkiye time) | Link | Views | Engagement |
+|---|---|---|---|---|
+| Project and audience, thread | 28 November 2026, 00:57 | [post](https://x.com/Beaver402/status/2126435283730096333) | 20, and 8 on the second part | 1 reply (the thread's second part) |
+| Payment risk example | 28 November 2026, 03:00 | [post](https://x.com/Beaver402/status/2126466109885034980) | 11 | 1 like |
+| Mainnet pilot evidence | 28 November 2026, 05:00 | [post](https://x.com/Beaver402/status/2126496301818745091) | 25 | 1 reply counted, not visible on the post page |
+| Owner passkey controls | 28 November 2026, 07:00 | [post](https://x.com/Beaver402/status/2126526496676233706) | 15 | none |
+| Merchant integration guide | 28 November 2026, 09:00 | [post](https://x.com/Beaver402/status/2126556705827811590) | 23 | 1 reply from another Stellar project's account, 1 bookmark |
+| Third month results and pilot invitation | 28 November 2026, 03:49 | [post](https://x.com/Beaver402/status/2126478474005352491) | 6 | none |
 
 A further post reported the project's presentation at Stellar Builder Day
-İzmir on 26 November 2026. Views and engagement will be recorded in the
-[evidence index](evidence.md) once the posts have been live for several days.
+İzmir on 26 November 2026
+([post](https://x.com/Beaver402/status/2126446746436005890), 28 November
+2026, 01:43; 60 views, 2 likes, 1 reply).
 
 ### Inquiry summary
 
@@ -176,7 +180,7 @@ A further post reported the project's presentation at Stellar Builder Day
 |---|---|
 | Pilot partner application (GitHub issue form) | none |
 | GitHub issues | none |
-| Replies and messages on X | none recorded at the time of writing |
+| Replies and messages on X | one public reply to the integration guide post, from another Stellar project's account, expressing general support; not a developer inquiry |
 | Landing page | 9 page views and 61 owner panel views between 4 and 27 November 2026, from the site's aggregate report; most panel views are the builder's own testing |
 
 Post views without relevant visits or inquiries are not treated as evidence
