@@ -88,7 +88,7 @@ The signing key stayed in the codespace and was not shared.
 | Three anonymized conversation summaries | done, 13, 15 and 17 November 2026, Google Meet | [conversations](interviews.md) |
 | Independent developer setup, observed | done 2026-11-27 (UTC), payment settled; about 11 minutes to the first 402 | [Independent developer run](#independent-developer-run-on-testnet-27-november-2026) |
 | Improvement made from the feedback | done 2026-11-28 | [what changed](developer-feedback.md#what-changed-in-merchant-v010) |
-| Consented follow-up video with a second-period participant | pending | |
+| Consented follow-up video with a second-period participant | done 2026-11-28, Google Meet, recorded with consent; video kept in the submission's evidence folder | [comparison note](follow-up.md) |
 | X account and pilot contact route on the landing page | done | landing footer and closing section |
 | Six X posts with dates, views and engagement | in progress: first post live, four scheduled for 28 November, results post to follow; views to be recorded | [final report, section 8](final-report.md#8-public-communication) |
 | Inquiry summary | done 2026-11-28; no inquiries received during the period | [final report, section 8](final-report.md#inquiry-summary) |

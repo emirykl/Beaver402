@@ -28,6 +28,10 @@ index is in [evidence.md](evidence.md).
   inquiry was received during the period. Interest expressed in
   conversations is recorded separately from willingness to pay, which was
   not established.
+- **The follow-up confirmed the change.** A second period participant,
+  shown the kit and the second merchant's mainnet evidence on 28 November
+  2026, said the merchant setup is clearer and the second payment makes the
+  evidence more concrete, and named no remaining blocker to a trial.
 
 ## 1. Merchant integration kit
 
@@ -102,10 +106,19 @@ team level controls and passkey recovery.
 
 ## 5. Participant follow-up
 
-The consented follow-up video with a second period participant, and its
-comparison note, are not yet complete. They will be added to the
-[evidence index](evidence.md#d3-developer-validation-and-public-communication)
-when recorded. This report does not draw conclusions from them.
+A participant from the second period evaluation, a developer at a private
+company, joined a recorded follow-up session over Google Meet on 28 November
+2026, with explicit consent. The participant was shown the released merchant
+kit and guide, and the second merchant's mainnet approval, settlement and
+Proof of Intent.
+
+Compared with the first evaluation, the participant said that the merchant
+setup is clearer now and that the second payment makes the evidence more
+concrete. The participant named no remaining blocker to a trial. This is one
+participant's view; the three conversations in section 4 still name
+conditions for real use, which section 10 addresses. The comparison note is
+in [follow-up.md](follow-up.md); the video is kept in the submission's
+evidence folder.
 
 ## 6. Second merchant on mainnet
 
@@ -172,7 +185,7 @@ of demand.
 ## 9. Hypotheses
 
 Verdicts are **supported**, **partly supported** or **unresolved**. The
-sample is small, three conversations and one observed setup, and the
+sample is small, three conversations, one follow-up and one observed setup, and the
 verdicts are limited to it.
 
 | # | Hypothesis | Verdict | Evidence |
@@ -180,7 +193,7 @@ verdicts are limited to it.
 | H1 | Teams recognize a meaningful difference between a valid payment and the request and merchant terms the owner approved | **Supported** | All three participants found the protection convincing; participant A said it answers the concern that an agent could pay for a request it did not intend. How teams check this difference today was not recorded in enough detail to compare with current alternatives |
 | H2 | The merchant signed challenge and independently built buyer intent form a useful trust model, practical for another API operator | **Supported** | Participant A valued the merchant signed request; the independent developer set up a merchant from the guide without help and took a payment |
 | H3 | Passkey control is understandable, and a second merchant is not mistaken for higher limits | **Partly supported** | Participant A found halting, revoking the agent key and removing a merchant clear, and the panel showed both approval states with unchanged limits. No participant was asked directly whether a second merchant raises the allowance, so that half remains untested with users |
-| H4 | Public mainnet evidence for a second merchant makes technical evaluation easier than testnet alone | **Unresolved** | The evidence exists and is public. No participant cited it as the reason for their decision; they named what is missing instead: an audit, passkey recovery and team controls |
+| H4 | Public mainnet evidence for a second merchant makes technical evaluation easier than testnet alone | **Partly supported** | The follow-up participant said the second payment makes the evidence more concrete. The three conversation participants did not cite it as the reason for their decision; they named what is missing instead: an audit, passkey recovery and team controls |
 | H5 | A target developer can understand and test the integration within one observed session, and the X posts reach relevant developers | **Partly supported** | The setup took about 11 minutes in one session, without help. The X posts have not yet produced relevant visits or inquiries |
 
 ## 10. Strongest adoption barrier
@@ -236,4 +249,4 @@ interest has not yet been shown.
 | Second merchant on testnet and mainnet | [evidence, D2](evidence.md#d2-second-merchant-and-mainnet-operations) |
 | Collector comparison and alert tests | [evidence, D2](evidence.md#d2-second-merchant-and-mainnet-operations), [alerts](../operations/alerts.md) |
 | X posts and inquiry summary | section 8 |
-| Participant follow-up video and comparison note | pending |
+| Participant follow-up video and comparison note | [follow-up.md](follow-up.md); video in the submission's evidence folder |
