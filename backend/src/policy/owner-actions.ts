@@ -153,6 +153,12 @@ export interface PreparedOwnerAction {
    * domain, such as one that owns another account, is never offered.
    */
   credentialIds?: string[];
+  /**
+   * The relying party the passkey belongs to. The panel can be served from a
+   * related origin on another domain, so the browser cannot take its own
+   * hostname for this.
+   */
+  rpId: string;
   validUntilLedger: number;
 }
 
@@ -218,6 +224,7 @@ export async function prepareOwnerAction(
     challenge: toWebAuthnChallenge(Buffer.from(payload)),
     authEntry: entry.toXDR("base64"),
     validUntilLedger,
+    rpId: passkey().rpId,
     ...(credentialIds ? { credentialIds } : {}),
   };
 }

@@ -188,7 +188,9 @@ async function runOwnerAction(
     const assertion = await startAuthentication({
       optionsJSON: {
         challenge: prepared.challenge,
-        rpId: window.location.hostname,
+        // The backend names the relying party, because the panel may run on a
+        // related origin whose hostname is not the passkey's domain.
+        rpId: typeof prepared.rpId === "string" ? prepared.rpId : window.location.hostname,
         userVerification: "required",
         timeout: 60000,
         ...(ownerCredentialIds ? { allowCredentials: ownerCredentialIds.map((id) => ({ id, type: "public-key" as const })) } : {}),

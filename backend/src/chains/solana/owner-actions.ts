@@ -68,6 +68,8 @@ export interface PreparedSolanaAction {
   ownerNonce: string;
   /** Only these registered credentials hold this Solana policy's owner key. */
   credentialIds: string[];
+  /** The relying party the passkey belongs to, see PreparedOwnerAction. */
+  rpId: string;
   /** What the passkey has to sign, ready to hand to navigator.credentials. */
   challenge: string;
 }
@@ -159,6 +161,7 @@ export async function prepareSolanaOwnerAction(
     validUntil: validUntil.toString(),
     ownerNonce: account.ownerNonce.toString(),
     credentialIds,
+    rpId: passkey().rpId,
     challenge: toWebAuthnChallenge(challenge),
   };
 }
