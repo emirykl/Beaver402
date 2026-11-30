@@ -14,6 +14,14 @@ export interface PasskeyConfig {
   rpId: string;
   /** The exact origin the control panel is served from. */
   origin: string;
+  /**
+   * Every origin an assertion may come from: `origin`, then the related
+   * origins. A related origin sits on another domain and still uses the
+   * passkey of `rpId`, because the relying party lists it at
+   * https://<rpId>/.well-known/webauthn. This lets the panel move to a new
+   * domain without a new passkey, and so without a new contract.
+   */
+  origins: string[];
 }
 
 type Env = Record<string, string | undefined>;
@@ -24,7 +32,8 @@ export function loadPasskeyConfig(
 ): PasskeyConfig {
   if (config.name === "testnet") {
     const rpId = env.RP_ID || "localhost";
-    return { rpId, origin: env.ORIGIN || `http://${rpId}:${env.FRONTEND_PORT || "5173"}` };
+    const origin = env.ORIGIN || `http://${rpId}:${env.FRONTEND_PORT || "5173"}`;
+    return { rpId, origin, origins: [origin, ...relatedOrigins(env, false)] };
   }
 
   const rpId = env.RP_ID;
@@ -49,7 +58,27 @@ export function loadPasskeyConfig(
     throw new NetworkConfigError(`ORIGIN ${origin} is not on ${rpId}`);
   }
 
-  return { rpId, origin: url.origin };
+  return { rpId, origin: url.origin, origins: [url.origin, ...relatedOrigins(env, true)] };
+}
+
+/** RELATED_ORIGINS, a comma separated list of origins, https on mainnet. */
+function relatedOrigins(env: Env, requireHttps: boolean): string[] {
+  return (env.RELATED_ORIGINS ?? "")
+    .split(",")
+    .map((entry) => entry.trim())
+    .filter(Boolean)
+    .map((entry) => {
+      let url: URL;
+      try {
+        url = new URL(entry);
+      } catch {
+        throw new NetworkConfigError(`RELATED_ORIGINS entry ${entry} is not a URL`);
+      }
+      if (requireHttps && url.protocol !== "https:") {
+        throw new NetworkConfigError("RELATED_ORIGINS have to be https on mainnet");
+      }
+      return url.origin;
+    });
 }
 
 let cached: PasskeyConfig | null = null;

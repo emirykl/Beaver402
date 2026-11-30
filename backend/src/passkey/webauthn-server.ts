@@ -164,11 +164,11 @@ export async function finishRegistration(
     throw new Error("no pending registration challenge");
   }
 
-  const { rpId, origin } = passkey();
+  const { rpId, origins } = passkey();
   const verification = await verifyRegistrationResponse({
     response,
     expectedChallenge,
-    expectedOrigin: origin,
+    expectedOrigin: origins,
     expectedRPID: rpId,
   });
 
@@ -225,11 +225,11 @@ export async function finishAuthentication(
 
   const publicKeyUint8 = new Uint8Array(credential.credentialPublicKey);
 
-  const { rpId, origin } = passkey();
+  const { rpId, origins } = passkey();
   const verification = await verifyAuthenticationResponse({
     response,
     expectedChallenge,
-    expectedOrigin: origin,
+    expectedOrigin: origins,
     expectedRPID: rpId,
     credential: {
       id: credential.credentialID,

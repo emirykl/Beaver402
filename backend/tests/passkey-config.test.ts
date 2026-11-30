@@ -12,6 +12,7 @@ describe("where the owner passkey belongs", () => {
     expect(loadPasskeyConfig(testnet, {})).toEqual({
       rpId: "localhost",
       origin: "http://localhost:5173",
+      origins: ["http://localhost:5173"],
     });
   });
 
@@ -22,7 +23,31 @@ describe("where the owner passkey belongs", () => {
   it("accepts an https origin on the relying party's domain", () => {
     expect(
       loadPasskeyConfig(mainnet, { RP_ID: "beaver402.vercel.app", ORIGIN: "https://beaver402.vercel.app" })
-    ).toEqual({ rpId: "beaver402.vercel.app", origin: "https://beaver402.vercel.app" });
+    ).toEqual({
+      rpId: "beaver402.vercel.app",
+      origin: "https://beaver402.vercel.app",
+      origins: ["https://beaver402.vercel.app"],
+    });
+  });
+
+  it("accepts related origins that share the relying party's passkey", () => {
+    expect(
+      loadPasskeyConfig(mainnet, {
+        RP_ID: "beaver402.vercel.app",
+        ORIGIN: "https://beaver402.vercel.app",
+        RELATED_ORIGINS: "https://beaver402.xyz, https://www.beaver402.xyz/",
+      }).origins
+    ).toEqual(["https://beaver402.vercel.app", "https://beaver402.xyz", "https://www.beaver402.xyz"]);
+  });
+
+  it("refuses a plain http related origin on mainnet", () => {
+    expect(() =>
+      loadPasskeyConfig(mainnet, {
+        RP_ID: "beaver402.vercel.app",
+        ORIGIN: "https://beaver402.vercel.app",
+        RELATED_ORIGINS: "http://beaver402.xyz",
+      })
+    ).toThrow(/RELATED_ORIGINS/);
   });
 
   it("refuses localhost as a mainnet owner", () => {
